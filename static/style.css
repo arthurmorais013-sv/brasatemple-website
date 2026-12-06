@@ -1,0 +1,65 @@
+:root {
+  --green: #0E3B2C;
+  --ember: #E8481C;
+  --sun: #F7C83B;
+  --bg: #F2F6F1;
+  --text: #14231C;
+}
+
+body {
+  margin: 0;
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1, h2, h3 {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  line-height: 1.1;
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 2rem 1.25rem;
+}
+
+header h1 {
+  font-size: clamp(4rem, 18vw, 9rem);
+  color: var(--sun);
+  margin: 0;
+}
+
+nav a {
+  color: white;
+  font-weight: 600;
+  margin-right: 1.25rem;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--sun);
+}
+
+main, footer {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+
+button {
+  background: var(--ember);
+  color: white;
+  border: 0;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #c93a12;
+}

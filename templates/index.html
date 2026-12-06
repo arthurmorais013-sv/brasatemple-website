@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BRASA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <header>
+    <h1>BRASA</h1>
+    <p>The only brazilian club at Temple University.</p>
+    <nav>
+      <a href="#events">Events</a>
+      <a href="#members">Members</a>
+      <a href="#join">Join</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="events">
+  <h2>Next events</h2>
+  {% for event in events %}
+  <article>
+    <h3>{{ event.title }}</h3>
+    <p>{{ event.date }}, {{ event.place }}</p>
+    <p>{{ event.description }}</p>
+  </article>
+  {% endfor %}
+    </section>
+
+    <section id="members">
+  <h2>Meet the BRASA e-board</h2>
+  <ul>
+    {% for member in members %}
+    <li>{{ member.name }}, {{ member.role }}</li>
+    {% endfor %}
+  </ul>
+    </section>
+
+    <section id="join">
+      <h2>Join BRASA</h2>
+      <form>
+        <label>Name <input name="name" required></label>
+        <label>E-mail <input name="email" type="email" required></label>
+        <button type="submit">Send your application</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>BRASA, The brazilian club at Temple University</p>
+  </footer>
+</body>
+</html>
