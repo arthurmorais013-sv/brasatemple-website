@@ -3,56 +3,99 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BRASA</title>
+  <title>BRASA TEMPLE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
   <header>
-    <h1>BRASA</h1>
-    <p>The only brazilian club at Temple University.</p>
+    <div class="brand">
+    <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="">
+    <h1>BRASA TEMPLE</h1>
+    </div>
+    <p>Brazilian Student Association at Temple University</p>
     <nav>
       <a href="#events">Events</a>
       <a href="#members">Members</a>
       <a href="#join">Join</a>
+      <a href="#about">About us</a>
     </nav>
   </header>
 
   <main>
     <section id="events">
-  <h2>Next events</h2>
-  {% for event in events %}
-  <article>
-    <h3>{{ event.title }}</h3>
-    <p>{{ event.date }}, {{ event.place }}</p>
-    <p>{{ event.description }}</p>
-  </article>
-  {% endfor %}
+  <h2>UPCOMING EVENTS</h2>
+  <div class="filters">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="party">Parties</button>
+      <button data-filter="game">Game</button>
+      <button data-filter="food">Food</button>
+    </div>
+    {% for event in events %}
+    <article data-type="{{ event.type }}">
+      <h3>{{ event.title }}</h3>
+      <p>{{ event.date }}, {{ event.place }}</p>
+      <p>{{ event.description }}</p>
+    </article>
+    {% endfor %}
     </section>
 
     <section id="members">
   <h2>Meet the BRASA e-board</h2>
   <ul>
     {% for member in members %}
-    <li>{{ member.name }}, {{ member.role }}</li>
-    {% endfor %}
+    <li>
+    {% if member.photo %}
+    <img src="{{ url_for('static', filename='images/' + member.photo) }}"
+         alt="Photo of {{ member.name }}">
+    {% else %}
+    <div class="no-photo" aria-hidden="true">{{ member.name[0] }}</div>
+    {% endif %}
+    <strong>{{ member.name }}</strong>
+    <span>{{ member.role }}</span>
+  </li>
+  {% endfor %}
   </ul>
     </section>
 
     <section id="join">
-      <h2>Join BRASA</h2>
-      <form>
-        <label>Name <input name="name" required></label>
-        <label>E-mail <input name="email" type="email" required></label>
-        <button type="submit">Send your application</button>
-      </form>
+      <h2>Become a BRASA member</h2>
+        {% if joined %}
+    <p class="success" role="status">Thanks for applying for BRASA</p>
+    {% else %}
+    <form method="post" action="{{ url_for('join') }}">
+    <label>Name <input name="name" required></label>
+    <label>E-mail <input name="email" type="email" required></label>
+    <button type="submit">Send your application</button>
+  </form>
+  {% endif %}
     </section>
+
+    <section id="about">
+    <h2>About us</h2>
+    <p>BRASA Temple is the Brazilian Student Association at Temple University. We bring together Brazilian students and anyone curious about Brazil, creating a place to share our culture, our food and our music on campus.</p>
+    <p>Throughout the semester we host parties, game nights and food events, like Brasaween and SaudaDay. You don't need to be Brazilian or speak Portuguese to join: everyone is welcome.</p>
+    <p>Want to be become a member? Sign up below and join us.</p>
+    <p></p>
+    </section>
+    
+    <section class="social" aria-label="Follow BRASA">
+    <a href="https://www.instagram.com/brasatemple" target="_blank" rel="noopener" aria-label="BRASA on Instagram">
+    <i class="fa-brands fa-instagram"></i>
+    </a>
+    <a href="https://chat.whatsapp.com" target="_blank" rel="noopener" aria-label="BRASA on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    </a>
+</section>
+
   </main>
 
   <footer>
     <p>BRASA, The brazilian club at Temple University</p>
   </footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
