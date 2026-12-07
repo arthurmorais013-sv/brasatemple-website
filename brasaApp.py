@@ -15,7 +15,7 @@ EVENTS = [
      "description": "Brazilian food, games and much more"},
 ]
 
-MEMBERS = [
+E_BOARD = [
     {"name": "Renata", "role": "President","photo": "renata.png"},
     {"name": "Raphaela", "role": "Vice President","photo": "raphaela.png"},
     {"name": "Hanna", "role": "Vice President Human Resources","photo": "hanna.png"},
@@ -25,7 +25,7 @@ MEMBERS = [
 
 @app.route("/")
 def homePage():
-    return render_template("index.html", events=EVENTS, members=MEMBERS, joined=request.args.get("joined")=="1")
+    return render_template("index.html", events=EVENTS, members=E_BOARD, joined=request.args.get("joined")=="1")
 
 @app.route("/join", methods=["POST"])
 def join():

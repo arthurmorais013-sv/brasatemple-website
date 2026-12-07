@@ -221,7 +221,3 @@ input {
 .social a:hover {
   color: var(--ember);
 }
-
-[hidden] {
-  display: none !important;
-}
